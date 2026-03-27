@@ -61,10 +61,12 @@
         android:textColor="#fff"
         android:layout_height="wrap_content"
         android:padding="20dp"
-       android:text="Entrar"
+        android:text="Entrar"
         android:textSize="25sp"
         style="@style/Widget.Material3.Button.ElevatedButton"
         android:backgroundTint="#880000"
-        android:layout_gravity="center_horizontal"
+        android:layout_gravity="center_horizontal"/>
+
+
 
 </LinearLayout>

@@ -1,7 +1,10 @@
 package br.com.etecia.myapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,13 +13,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 public class LoginActivity extends AppCompatActivity {
 
-    TextInputLayout txtEmail, txtSenha;
+    TextInputEditText txtEmail, txtSenha;
 
     MaterialButton btnEntrar;
+
+    ImageView imgVoltar;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,11 +46,19 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 String email, senha;
-                email = txtEmail.getEditText()
+                email = txtEmail.getText().toString();
+                senha = txtSenha.getText().toString();
+                if(email.equals("etecia") && senha.equals("etecia")){
+                    startActivity(new Intent(getApplicationContext(), MainActivity.class));
+                    finish();
+
+
+                }else{
+                    Toast.makeText(getApplicationContext(), "Usuário ou senha inválidos!", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
 
         }
     }
-}
